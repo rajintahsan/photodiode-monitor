@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photodiode-monitor"
+version = "1.2.0"
+description = "Live photodiode voltage, rolling g2(0) and BSV Gamma-fit displays"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "PyQt6>=6.5",
+    "pyqtgraph>=0.13.3",
+]
+
+[project.optional-dependencies]
+daq = ["nidaqmx>=0.9"]
+test = ["pytest"]
+
+[project.scripts]
+photodiode-monitor = "photodiode_monitor.cli:main"
+
+[tool.setuptools]
+packages = ["photodiode_monitor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
